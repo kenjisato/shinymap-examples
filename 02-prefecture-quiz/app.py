@@ -113,9 +113,9 @@ def server(input, output, session):
         rows = [
             ui.tags.tr(
                 ui.tags.td(f"{rank}位"),
+                ui.tags.td("✔" if code in picks else ""),  # 自分で選んだ県
                 ui.tags.th(data.loc[code, "都道府県"]),
                 ui.tags.td(fmt.format(value)),
-                ui.tags.td("○ 選んだ" if code in picks else ""),
             )
             for rank, (code, value) in enumerate(top().items(), start=1)
         ]
