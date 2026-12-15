@@ -5,10 +5,16 @@ description = "Small Shiny for Python apps using shinymap, for learning and remi
 requires-python = ">=3.12"
 dependencies = [
     "shiny>=1.4",
-    "shinymap>=0.4.1",
+    "shinymap>=0.5.0.dev0",
     "shinymapjp>=0.1.0",
     "pandas>=2.2",
 ]
 
 [tool.uv]
 package = false
+
+# Until shinymap 0.5.0 is on PyPI, take shinymap and shinymapjp from the dev branch.
+# On release: drop this table, require shinymap>=0.5.0 (and the new shinymapjp), relock.
+[tool.uv.sources]
+shinymap = { git = "https://github.com/kenjisato/shinymap", branch = "dev", subdirectory = "packages/shinymap/python" }
+shinymapjp = { git = "https://github.com/kenjisato/shinymap", branch = "dev", subdirectory = "packages/shinymapjp/python" }
