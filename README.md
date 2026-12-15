@@ -28,7 +28,7 @@ git clone https://github.com/kenjisato/shinymap-examples.git
 cd shinymap-examples
 python -m venv .venv
 source .venv/bin/activate   # Windows では .venv\Scripts\activate
-pip install shiny shinymap pandas
+pip install shiny shinymap shinymapjp pandas
 shiny run --reload 01-prefecture-info/app.py
 ```
 
