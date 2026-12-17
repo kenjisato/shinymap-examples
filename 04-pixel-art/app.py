@@ -15,7 +15,7 @@ from shinymap.outline import Outline
 SIZE = 16  # マス目の数（縦・横）
 CELL = 10  # 1 マスの大きさ
 
-# 使える色。最初の色が消しゴム（背景色）
+# 使える色。最初の色が背景色
 COLORS = ["#ffffff", "#111827", "#ef4444", "#f59e0b", "#fde047", "#22c55e", "#3b82f6", "#a855f7"]
 
 
@@ -52,7 +52,7 @@ palette_aes = aes.ByGroup(
 # ---------------------------------------------------------------------------
 app_ui = ui.page_fixed(
     ui.h2("ドット絵を描こう"),
-    ui.p("色を選んでからマス目をクリックします。左端の白は消しゴムです。"),
+    ui.p("色を選んでからマス目をクリックします。"),
     input_map("color", palette, mode="single", value={"c1": 1}, aes=palette_aes, height="50px"),
     # Display(clickable=True)：表示用の地図だが、クリックされたマスを input.canvas_click() で受け取れる
     output_map("canvas", board, mode=Display(clickable=True), height="480px"),
