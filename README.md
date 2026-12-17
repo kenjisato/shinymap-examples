@@ -8,6 +8,7 @@
 |---|---|
 | [`01-prefecture-info/`](01-prefecture-info/) | 都道府県をクリックすると、人口などの基本データを表示する |
 | [`02-prefecture-quiz/`](02-prefecture-quiz/) | 「人口が多い上位 5 つ」などを地図で選んで答え合わせする |
+| [`03-paint-download/`](03-paint-download/) | 都道府県をクリックして色分けし、SVG 画像として保存する |
 
 ## 動かし方
 
@@ -63,3 +64,5 @@ shiny run --reload 01-prefecture-info/app.py
   - 加工した地図データも CC BY-SA 3.0 で提供します。
 - **タイル地図**（02 の `tile_grid()`）：[shinymapjp](https://pypi.org/project/shinymapjp/) が
   マスの配置から描いたもので、測量データは使っていません。MIT License。
+- **地図**（03 の `prefectures()`）：[shinymapjp](https://pypi.org/project/shinymapjp/) が
+  Natural Earth 1:10m（パブリックドメイン）を加工したもの。
