@@ -84,18 +84,18 @@ def server(input, output, session):
     def _():
         pixels.set({pid: current_color() for pid in board.regions})
 
-    def picture():
-        # うすいマス目の線を引いて塗る。画面と保存する絵で同じものを使う
-        line = aes.Shape(stroke_color="#e5e7eb", stroke_width=0.3)
+    def picture(line_color):
+        # マス目の線を line_color で引いて塗る
+        line = aes.Shape(stroke_color=line_color, stroke_width=0.3)
         return Map(board, fill_color=pixels(), aes=line)
 
     @render_map
     def canvas():
-        return picture()
+        return picture("#d1d5db")  # 描いている間はグレーの線
 
     @render.download(filename="pixel-art.svg")
     def save():
-        yield StillLife(picture()).to_svg()  # 画面と同じ見た目の SVG
+        yield StillLife(picture("#ffffff")).to_svg()  # 保存する絵は白い線
 
 
 app = App(app_ui, server)
