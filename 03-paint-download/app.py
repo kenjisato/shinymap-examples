@@ -1,4 +1,4 @@
-"""日本地図をぬって、SVG 画像として保存するアプリ。
+"""日本地図を色分けして、SVG 画像として保存するアプリ。
 
 都道府県をクリックするたびに色が変わり、「SVG で保存」でその地図を画像として
 ダウンロードできる。
@@ -25,7 +25,7 @@ tooltips = japan.metadata["names"]["ja"]  # {"01": "北海道", ...}
 # クリックするたびに、この順で色が変わる（最後の次は最初に戻る）
 # ここを書き換えると、色や色の数を変えられる
 PALETTE = [
-    ("#f1f5f9", "ぬっていない"),
+    ("#f1f5f9", "未選択"),
     ("#f87171", "赤"),
     ("#fbbf24", "黄"),
     ("#34d399", "緑"),
@@ -45,7 +45,7 @@ keys = [
 ]
 
 app_ui = ui.page_fluid(
-    ui.h2("日本地図をぬって保存しよう"),
+    ui.h2("日本地図を色分けして保存しよう"),
     ui.p("都道府県をクリックするたびに、色が順番に変わります。"),
     ui.div(*keys, class_="mb-2"),
     ui.layout_columns(
@@ -70,7 +70,7 @@ app_ui = ui.page_fluid(
 # ---------------------------------------------------------------------------
 def server(input, output, session):
     def painted():
-        """{県コード: 色の番号} のうち、ぬった県だけ"""
+        """{県コード: 色の番号} のうち、色を付けた県だけ"""
         return {code: n for code, n in (input.paint() or {}).items() if n > 0}
 
     @render.ui
@@ -80,7 +80,7 @@ def server(input, output, session):
             for i, (_, text) in enumerate(PALETTE)
             if i > 0
         ]
-        return ui.p(f"ぬった都道府県：{len(painted())}", ui.br(), "、".join(counts))
+        return ui.p(f"色を付けた都道府県：{len(painted())}", ui.br(), "、".join(counts))
 
     @render.download(filename="my-japan-map.svg")
     def save():

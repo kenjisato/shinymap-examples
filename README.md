@@ -7,7 +7,7 @@
 | フォルダ | 内容 |
 |---|---|
 | [`01-prefecture-info/`](01-prefecture-info/) | 都道府県をクリックすると、人口などの基本データを表示する |
-| [`03-paint-download/`](03-paint-download/) | 都道府県をクリックして色をぬり、SVG 画像として保存する |
+| [`03-paint-download/`](03-paint-download/) | 都道府県をクリックして色分けし、SVG 画像として保存する |
 
 ## 動かし方
 
