@@ -9,6 +9,7 @@
 | [`01-prefecture-info/`](01-prefecture-info/) | 都道府県をクリックすると、人口などの基本データを表示する |
 | [`02-prefecture-quiz/`](02-prefecture-quiz/) | 「人口が多い上位 5 つ」などを地図で選んで答え合わせする |
 | [`03-paint-download/`](03-paint-download/) | 都道府県をクリックして色分けし、SVG 画像として保存する |
+| [`04-pixel-art/`](04-pixel-art/) | 色を選んでマス目をクリックし、ドット絵を描いて SVG で保存する |
 
 ## 動かし方
 
