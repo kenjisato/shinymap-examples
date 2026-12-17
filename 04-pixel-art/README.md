@@ -35,3 +35,6 @@ shinymap の「地図」は、ID の付いた図形の集まりです。都道�
 2. `COLORS` に色を足す。パレットも自動で増えます。
 3. `square()` の代わりに円や六角形のパスを作って、マスの形を変える。
 4. 「左右対称」モードを作る：クリックしたマスと、左右反対のマスを同時に塗る。
+5. マス目の線を消す：`picture()` の `stroke_width=0.3` を `0` にする。
+   表示の大きさによっては、マスの境目に細い筋が見えることがあります
+   （shinymap で対応を検討中：[kenjisato/shinymap#244](https://github.com/kenjisato/shinymap/issues/244)）。
