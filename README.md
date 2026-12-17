@@ -7,6 +7,8 @@
 | フォルダ | 内容 |
 |---|---|
 | [`01-prefecture-info/`](01-prefecture-info/) | 都道府県をクリックすると、人口などの基本データを表示する |
+| [`02-prefecture-quiz/`](02-prefecture-quiz/) | 「人口が多い上位 5 つ」などを地図で選んで答え合わせする |
+| [`03-paint-download/`](03-paint-download/) | 都道府県をクリックして色分けし、SVG 画像として保存する |
 | [`04-pixel-art/`](04-pixel-art/) | 色を選んでマス目をクリックし、ドット絵を描いて SVG で保存する |
 
 ## 動かし方
@@ -61,3 +63,7 @@ shiny run --reload 01-prefecture-info/app.py
   - 加工の内容：パスの抽出、都道府県名を JIS X 0401 の都道府県コードに置換、島々のパスの統合、
     沖縄の拡大（1.4 倍）、区切り線を overlay・線として指定
   - 加工した地図データも CC BY-SA 3.0 で提供します。
+- **タイル地図**（02 の `tile_grid()`）：[shinymapjp](https://pypi.org/project/shinymapjp/) が
+  マスの配置から描いたもので、測量データは使っていません。MIT License。
+- **地図**（03 の `prefectures()`）：[shinymapjp](https://pypi.org/project/shinymapjp/) が
+  Natural Earth 1:10m（パブリックドメイン）を加工したもの。
