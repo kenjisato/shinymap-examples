@@ -1,7 +1,7 @@
 # shinymap-examples
 
 [shinymap](https://github.com/kenjisato/shinymap) を使った、小さな Shiny for Python アプリの作例集です。
-どの作例も「100 行ほどのコード ＋ 地図 ＋ データ（CSV）」が 1 つのフォルダに収まっています。
+どの作例も、100 行ほどのコードと、使う図形やデータが 1 つのフォルダに収まっています。
 クローンして動かし、自由に書き換えて試してください。
 
 | フォルダ | 内容 |
