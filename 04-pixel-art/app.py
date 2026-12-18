@@ -1,7 +1,7 @@
 """ドット絵（ピクセルアート）を描いて、SVG 画像として保存するアプリ。
 
 上のパレットで色を選び、マス目をクリックするとその色になる。
-地図の代わりに、コードで作ったマス目を shinymap で使う作例。
+コードで作ったマス目とパレットを shinymap で使う作例。
 
 実行方法（このフォルダで）:
     shiny run app.py
@@ -25,7 +25,7 @@ def square(x, y, size):
 
 
 # ---------------------------------------------------------------------------
-# 1. マス目とパレットを「地図」として作る
+# 1. マス目とパレットの図形（Outline）を作る
 # ---------------------------------------------------------------------------
 # マス目：ID は "p0003"（0 行 3 列）のように行と列の番号
 board = Outline.from_dict(
@@ -33,7 +33,7 @@ board = Outline.from_dict(
 )
 blank = {pid: COLORS[0] for pid in board.regions}  # 全部背景色
 
-# パレット：色見本を横に並べた地図。ID は "c0", "c1", ...
+# パレット：色見本の正方形を横に並べる。ID は "c0", "c1", ...
 palette = Outline.from_dict({f"c{i}": square(i * 12, 0, 10) for i in range(len(COLORS))})
 # 色見本はいつも自分の色。選んだ色見本には黒い太枠を付ける
 palette_aes = aes.ByGroup(
@@ -54,7 +54,7 @@ app_ui = ui.page_fixed(
     ui.h2("ドット絵を描こう"),
     ui.p("色を選んでからマス目をクリックします。"),
     input_map("color", palette, mode="single", value={"c1": 1}, aes=palette_aes, height="50px"),
-    # Display(clickable=True)：表示用の地図だが、クリックされたマスを input.canvas_click() で受け取れる
+    # Display(clickable=True)：表示用だが、クリックされたマスを input.canvas_click() で受け取れる
     output_map("canvas", board, mode=Display(clickable=True), height="480px"),
     ui.div(
         ui.input_action_button("fill", "全部をこの色で塗る"),

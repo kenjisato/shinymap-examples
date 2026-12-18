@@ -15,14 +15,14 @@ uv run shiny run --reload 04-pixel-art/app.py
 |---|---|
 | `app.py` | アプリ本体 |
 
-地図もデータも使いません。マス目とパレットは `app.py` の中で作っています。
+データファイルはありません。マス目とパレットは `app.py` の中で作っています。
 
 ## しくみ
 
-shinymap の「地図」は、ID の付いた図形の集まりです。都道府県でなくてもかまいません。
+shinymap が扱うのは、ID の付いた図形の集まり（`Outline`）です。地図に限らず、どんな図形でも使えます。
 
-- `Outline.from_dict({ID: SVG パス})`：正方形を 16×16 個並べて、マス目の「地図」を作ります。
-  パレットも、色見本の正方形を横に並べた小さな「地図」です。
+- `Outline.from_dict({ID: SVG パス})`：正方形を 16×16 個並べて、マス目を作ります。
+  パレットも、色見本の正方形を横に並べた `Outline` です。
 - パレットは `input_map(..., mode="single")`：1 つだけ選べます。`input.color()` は `"c3"` のような ID です。
 - マス目は `output_map(..., mode=Display(clickable=True))`：クリックされたマスの ID が
   `input.canvas_click()` に届きます。サーバーが `{マスの ID: 色}` を覚えておき、
