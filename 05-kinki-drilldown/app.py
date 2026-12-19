@@ -11,7 +11,7 @@ from pathlib import Path
 
 import pandas as pd
 from shiny import App, reactive, render, ui
-from shinymap import Legend, Map, output_map, render_map
+from shinymap import Legend, Map, aes, output_map, render_map
 from shinymap.aes.color import scale_continuous
 from shinymap.mode import Display
 from shinymapjp import municipalities, prefectures
@@ -111,6 +111,8 @@ def server(input, output, session):
             outline,
             fill_color=log_colors(population, outline),
             tooltips=tooltips(population, names),
+            # 府県 1 つを拡大して描くので、線もそのぶん太くなる。細くしておく
+            aes=aes.Shape(stroke_width=0.2),
             legend=Legend(title="人口", labels=LOG_LABELS),
         )
 
