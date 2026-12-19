@@ -586,7 +586,7 @@ wheels = [
 [[package]]
 name = "shinymap"
 version = "0.5.0.dev0"
-source = { git = "https://github.com/kenjisato/shinymap?subdirectory=packages%2Fshinymap%2Fpython&branch=dev#f5e21834c6c6ee66dc51c3eed1bb0d59e8349ad5" }
+source = { git = "https://github.com/kenjisato/shinymap?subdirectory=packages%2Fshinymap%2Fpython&branch=dev#049efea4b76d383848c9e5170bb1242e837dee1d" }
 dependencies = [
     { name = "shiny" },
     { name = "svg-py" },
@@ -614,7 +614,7 @@ requires-dist = [
 [[package]]
 name = "shinymapjp"
 version = "0.1.0"
-source = { git = "https://github.com/kenjisato/shinymap?subdirectory=packages%2Fshinymapjp%2Fpython&branch=dev#f5e21834c6c6ee66dc51c3eed1bb0d59e8349ad5" }
+source = { git = "https://github.com/kenjisato/shinymap?subdirectory=packages%2Fshinymapjp%2Fpython&branch=dev#049efea4b76d383848c9e5170bb1242e837dee1d" }
 dependencies = [
     { name = "shinymap" },
 ]
