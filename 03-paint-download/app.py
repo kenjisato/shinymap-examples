@@ -11,7 +11,7 @@
 """
 
 from shiny import App, reactive, render, ui
-from shinymap import StillLife, aes, default_wash, input_map, update_map
+from shinymap import Legend, StillLife, aes, default_wash, input_map, update_map
 from shinymap.mode import Cycle
 from shinymapjp import prefectures
 
@@ -36,20 +36,17 @@ colors = [color for color, _ in PALETTE]
 # Cycle: クリックごとに 0 → 1 → … → n-1 → 0 と状態が進むモード
 mode = Cycle(n=len(PALETTE), aes=aes.Indexed(fill_color=colors))
 
+# 凡例：状態 0, 1, 2, … の色の見本に、この順で名前を付ける
+legend = Legend(labels=[text for _, text in PALETTE])
+
 # ---------------------------------------------------------------------------
 # 2. 画面（UI）
 # ---------------------------------------------------------------------------
-keys = [
-    ui.span(ui.span("■", style=f"color:{color}"), f" {text}", class_="me-3")
-    for color, text in PALETTE
-]
-
 app_ui = ui.page_fluid(
     ui.h2("日本地図を色分けして保存しよう"),
     ui.p("都道府県をクリックするたびに、色が順番に変わります。"),
-    ui.div(*keys, class_="mb-2"),
     ui.layout_columns(
-        input_map("paint", japan, mode=mode, tooltips=tooltips, height="600px"),
+        input_map("paint", japan, mode=mode, tooltips=tooltips, legend=legend, height="600px"),
         ui.card(
             ui.card_header("保存"),
             ui.output_ui("summary"),
@@ -84,8 +81,8 @@ def server(input, output, session):
 
     @render.download_button(filename="my-japan-map.svg")
     def save():
-        # 画面と同じ見た目の地図を作り、StillLife で SVG の文字列にする
-        builder = default_wash.build(japan, mode=mode, value=painted())
+        # 画面と同じ見た目の地図（凡例も）を作り、StillLife で SVG の文字列にする
+        builder = default_wash.build(japan, mode=mode, value=painted(), legend=legend)
         yield StillLife(builder).to_svg()
 
     @reactive.effect
