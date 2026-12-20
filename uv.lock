@@ -585,11 +585,15 @@ wheels = [
 
 [[package]]
 name = "shinymap"
-version = "0.5.0.dev0"
-source = { git = "https://github.com/kenjisato/shinymap?subdirectory=packages%2Fshinymap%2Fpython&branch=dev#049efea4b76d383848c9e5170bb1242e837dee1d" }
+version = "0.5.0"
+source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "shiny" },
     { name = "svg-py" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/a5/cf/609d02037428f83e6baa0d8b6c4219419a78e3fb1462fbf2239ec81dbd6c/shinymap-0.5.0.tar.gz", hash = "sha256:de3ae6f7bba6a2294ea78a7432100abe1c3c3da4d3bc03c5a52b29d5d44845fe", size = 232035, upload-time = "2026-12-20T02:46:45.422Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/a3/20/87ad8a5e763328a074d48eb5fd40075d16b0e0537f984109017410e83d6b/shinymap-0.5.0-py3-none-any.whl", hash = "sha256:8f3ebd7063e77f11b22b1fdc6ca5c57531d83cfc0ba2780b1c24ab13ee43fc12", size = 262002, upload-time = "2026-12-20T02:46:44.198Z" },
 ]
 
 [[package]]
@@ -606,17 +610,21 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "pandas", specifier = ">=2.2" },
-    { name = "shiny", specifier = ">=1.4" },
-    { name = "shinymap", git = "https://github.com/kenjisato/shinymap?subdirectory=packages%2Fshinymap%2Fpython&branch=dev" },
-    { name = "shinymapjp", git = "https://github.com/kenjisato/shinymap?subdirectory=packages%2Fshinymapjp%2Fpython&branch=dev" },
+    { name = "shiny", specifier = ">=1.7" },
+    { name = "shinymap", specifier = ">=0.5.0" },
+    { name = "shinymapjp", specifier = ">=0.2.0" },
 ]
 
 [[package]]
 name = "shinymapjp"
-version = "0.1.0"
-source = { git = "https://github.com/kenjisato/shinymap?subdirectory=packages%2Fshinymapjp%2Fpython&branch=dev#049efea4b76d383848c9e5170bb1242e837dee1d" }
+version = "0.2.0"
+source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "shinymap" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/1e/05/0aec946a442fde11fdc5d0195a8cc67dbcd75e1207d857293df5f9894de3/shinymapjp-0.2.0.tar.gz", hash = "sha256:92f6000985a5e920d5dfd01b80c1907a4bc9fbc86f0ba11159dd5d4c888d5b02", size = 1438467, upload-time = "2026-12-20T02:46:49.622Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/a7/19/bf60e209ad117ed7935d78d284bf54922221af706eea588ef8a051c1fda3/shinymapjp-0.2.0-py3-none-any.whl", hash = "sha256:8e04684666dcd2b073c041f6e798e4488dc8f13fad8af548adb929d3eebd83a8", size = 1480648, upload-time = "2026-12-20T02:46:48.241Z" },
 ]
 
 [[package]]
