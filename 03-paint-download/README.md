@@ -23,12 +23,14 @@ uv run shiny run --reload 03-paint-download/app.py
 
 - `mode=Cycle(n=5, ...)`：クリックごとに、その県の状態が 0 → 1 → … → 4 → 0 と進みます。
   `input.paint()` は `{県コード: 状態の番号}` の辞書です。
+- `legend=Legend(labels=[...])`：地図の横に凡例を付けます。状態 0, 1, 2, … の色の見本に、この順で名前が付きます。
+  保存する絵にも凡例を入れるため、`default_wash.build()` にも同じ `legend=` を渡しています。
 - `StillLife(...).to_svg()`：画面と同じ見た目の地図を、SVG の文字列にします。
   これを `render.download_button` で渡すと、ダウンロードできます。
 
 ## いじってみよう
 
-1. `PALETTE` に行を足したり色を変えたりする。色の名前（`"tomato"` など）でも書けます。
+1. `PALETTE` に行を足したり色を変えたりする。色の名前（`"tomato"` など）でも書けます。凡例も一緒に変わります。
 2. 意味のある色分けにする。たとえば「住んだ・行った・通った・行っていない」。
 3. 保存するファイル名を変える（`filename="my-japan-map.svg"`）。
 
