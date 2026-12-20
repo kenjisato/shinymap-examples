@@ -82,7 +82,7 @@ def server(input, output, session):
         ]
         return ui.p(f"色を付けた都道府県：{len(painted())}", ui.br(), "、".join(counts))
 
-    @render.download(filename="my-japan-map.svg")
+    @render.download_button(filename="my-japan-map.svg")
     def save():
         # 画面と同じ見た目の地図を作り、StillLife で SVG の文字列にする
         builder = default_wash.build(japan, mode=mode, value=painted())

@@ -24,7 +24,7 @@ uv run shiny run --reload 03-paint-download/app.py
 - `mode=Cycle(n=5, ...)`：クリックごとに、その県の状態が 0 → 1 → … → 4 → 0 と進みます。
   `input.paint()` は `{県コード: 状態の番号}` の辞書です。
 - `StillLife(...).to_svg()`：画面と同じ見た目の地図を、SVG の文字列にします。
-  これを `render.download` で渡すと、ダウンロードできます。
+  これを `render.download_button` で渡すと、ダウンロードできます。
 
 ## いじってみよう
 
