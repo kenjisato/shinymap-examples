@@ -27,7 +27,7 @@ shinymap が扱うのは、ID の付いた図形の集まり（`Outline`）で�
 - マス目は `output_map(..., mode=Display(clickable=True))`：クリックされたマスの ID が
   `input.canvas_click()` に届きます。サーバーが `{マスの ID: 色}` を覚えておき、
   `Map(fill_color=...)` で塗り直します。
-- `StillLife(...).to_svg()`：絵を SVG の文字列にして、`render.download` で渡します。
+- `StillLife(...).to_svg()`：絵を SVG の文字列にして、`render.download_button` で渡します。
 
 ## いじってみよう
 
