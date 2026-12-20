@@ -93,7 +93,7 @@ def server(input, output, session):
     def canvas():
         return picture("#d1d5db")  # 描いている間はグレーの線
 
-    @render.download(filename="pixel-art.svg")
+    @render.download_button(filename="pixel-art.svg")
     def save():
         yield StillLife(picture("#ffffff")).to_svg()  # 保存する絵は白い線
 
