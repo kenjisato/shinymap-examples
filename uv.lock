@@ -585,15 +585,15 @@ wheels = [
 
 [[package]]
 name = "shinymap"
-version = "0.5.0"
+version = "0.5.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "shiny" },
     { name = "svg-py" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/a5/cf/609d02037428f83e6baa0d8b6c4219419a78e3fb1462fbf2239ec81dbd6c/shinymap-0.5.0.tar.gz", hash = "sha256:de3ae6f7bba6a2294ea78a7432100abe1c3c3da4d3bc03c5a52b29d5d44845fe", size = 232035, upload-time = "2026-12-20T02:46:45.422Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/a2/03/c15c44cc6278138d5174fbc8c894807fde7a72ee444c3e86d7113016fae5/shinymap-0.5.1.tar.gz", hash = "sha256:cee90af182f8062076f4f7f1febe95ccde657cd99bd36d8844ac269621d14afc", size = 237124, upload-time = "2026-12-27T12:11:37.711Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/a3/20/87ad8a5e763328a074d48eb5fd40075d16b0e0537f984109017410e83d6b/shinymap-0.5.0-py3-none-any.whl", hash = "sha256:8f3ebd7063e77f11b22b1fdc6ca5c57531d83cfc0ba2780b1c24ab13ee43fc12", size = 262002, upload-time = "2026-12-20T02:46:44.198Z" },
+    { url = "https://files.pythonhosted.org/packages/14/68/50e9b426f616968c8c8b121806ac6f1bb51819e07d4f8df9a7a27c42bb06/shinymap-0.5.1-py3-none-any.whl", hash = "sha256:4485c1e714e399f6cf59898e40b3658e3842085d0bb98ed86d0364703f26051e", size = 267790, upload-time = "2026-12-27T12:11:36.241Z" },
 ]
 
 [[package]]
@@ -611,7 +611,7 @@ dependencies = [
 requires-dist = [
     { name = "pandas", specifier = ">=2.2" },
     { name = "shiny", specifier = ">=1.7" },
-    { name = "shinymap", specifier = ">=0.5.0" },
+    { name = "shinymap", specifier = ">=0.5.1" },
     { name = "shinymapjp", specifier = ">=0.2.0" },
 ]
 
