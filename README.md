@@ -11,6 +11,7 @@
 | [`03-paint-download/`](03-paint-download/) | 都道府県をクリックして色分けし、SVG 画像として保存する |
 | [`04-pixel-art/`](04-pixel-art/) | 色を選んでマス目をクリックし、ドット絵を描いて SVG で保存する |
 | [`05-kinki-drilldown/`](05-kinki-drilldown/) | 近畿の府県を人口で塗り分け、クリックするとその府県の市町村の人口地図にする |
+| [`06-credits/`](06-credits/) | 都道府県を指標で塗り分け、データと地図の出典をまとめて表示・コピーする |
 
 ## 動かし方
 
@@ -130,7 +131,7 @@ shinymap 0.5 と shinymapjp 0.2 のアプリが、うまく動きません。
     総人口（2020 年）の列だけを抜き出し、地域コードの先頭の「R」を削除
   - 本データは統計センターが作成したものではありません。利用条件は SSDSE-E と同じく
     [統計センターのサイトポリシー](https://www.nstac.go.jp/info/site-policy/)に従います。
-- **地図**（05 の `prefectures(source="n03")` と `municipalities()`）：
+- **地図**（05・06 の `prefectures(source="n03")` と 05 の `municipalities()`）：
   「国土数値情報（行政区域データ）」（国土交通省）
   （<https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2026.html>）をもとに
   [shinymapjp](https://github.com/kenjisato/shinymap) 作成（2026年1月1日時点、加工あり）
