@@ -1,6 +1,7 @@
-"""都道府県の地図を指標で塗り分け、データと地図の出典をまとめて表示するアプリ。
+"""都道府県の地図を指標で塗り分け、データと地図の出典を添えるアプリ。
 
-出典の文章は、表示している指標と調査年に合わせて作り直す。
+地図の出典は、地図の下にいつも表示する（地図が見えている間は見えるように）。
+データの出典は「ⓘ 出典」ボタンの中に入れ、表示している指標と調査年に合わせて作り直す。
 「出典をコピー」で、レポートなどに貼れる形の文章をコピーできる。
 
 実行方法（このフォルダで）:
@@ -61,19 +62,33 @@ def credits(label):
 # ---------------------------------------------------------------------------
 # 3. 画面（UI）
 # ---------------------------------------------------------------------------
+# 「ⓘ 出典」ボタンを押すと開く中身：データと地図の出典、コピーのボタン
+credit_popover = ui.popover(
+    ui.tags.button("ⓘ 出典", class_="btn btn-sm btn-outline-secondary"),
+    ui.output_ui("credit_list"),
+    # コピーするのは、credit-text の中の文章（ブラウザの機能を使う）
+    ui.tags.button(
+        "出典をコピー",
+        class_="btn btn-sm btn-primary",
+        onclick="navigator.clipboard.writeText(document.getElementById('credit-text').textContent)",
+    ),
+    title="出典",
+    placement="bottom",
+)
+
 app_ui = ui.page_fixed(
     ui.h2("都道府県を塗り分けて、出典を添える"),
-    ui.input_select("indicator", "指標", list(INDICATORS)),
-    output_map("map", height="560px"),
     ui.card(
-        ui.card_header("出典"),
-        ui.output_ui("credit_list"),
-        # コピーするのは、下の credit-text の中の文章（ブラウザの機能を使う）
-        ui.tags.button(
-            "出典をコピー",
-            class_="btn btn-outline-primary",
-            onclick="navigator.clipboard.writeText(document.getElementById('credit-text').textContent)",
+        ui.card_header(
+            ui.div(
+                ui.input_select("indicator", None, list(INDICATORS), width="240px"),
+                credit_popover,
+                class_="d-flex justify-content-between align-items-center w-100",
+            )
         ),
+        output_map("map", height="560px"),
+        # 地図の出典は、地図が見えている間いつも見えるように、地図のすぐ下に置く
+        ui.card_footer(ui.tags.small("地図：", japan.metadata["credit"], class_="text-muted")),
     ),
 )
 
@@ -98,7 +113,7 @@ def server(input, output, session):
     def credit_list():
         rows = credits(input.indicator())
         return ui.div(
-            *[ui.p(ui.tags.b(f"{what}："), text) for what, text in rows],
+            *[ui.p(ui.tags.b(f"{what}："), text, class_="small") for what, text in rows],
             # コピー用の文章。画面には出さない
             ui.div("\n".join(f"{what}：{text}" for what, text in rows), id="credit-text", hidden=True),
         )
