@@ -1,7 +1,7 @@
 # 02. 都道府県クイズ
 
 「人口が多い都道府県を 5 つ選ぼう」のような問題に、地図をクリックして答えます。
-「答え合わせ」を押すと、正解・はずれ・選ばなかった正解が色分けされ、上位 5 位の表が出ます。
+「答え合わせ」を押すと、答えた地図そのものが正解・はずれ・選ばなかった正解で色分けされ、上位 5 位の表が出ます。
 
 ```bash
 uv run shiny run --reload 02-prefecture-quiz/app.py
@@ -18,6 +18,13 @@ uv run shiny run --reload 02-prefecture-quiz/app.py
 
 地図は [shinymapjp](https://pypi.org/project/shinymapjp/) の `tile_grid()` を使います。
 1 県が同じ大きさの 1 マスなので、東京や香川のような小さな県も押しやすくなります。
+
+## しくみ
+
+- `input_map(..., mode=Multiple(max_selection=5))`：5 つまで選べる地図です。`input.answer()` は選んだ県コードのタプルです。
+- `update_map("answer", value={}, fill_color={県コード: 色})`：答え合わせのとき、選択を外して、同じ地図を答えの色で塗ります。
+  選んだままだと、選んだ県は「選択中」の見た目になり、塗った色が隠れるためです。
+- 「もう一度」や問題の切り替えでは、`update_map("answer", value={}, fill_color={})` で選択も色も消します。
 
 ## いじってみよう
 

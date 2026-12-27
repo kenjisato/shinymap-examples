@@ -12,7 +12,7 @@ from pathlib import Path
 
 import pandas as pd
 from shiny import App, reactive, render, ui
-from shinymap import Map, input_map, output_map, render_map, update_map
+from shinymap import input_map, update_map
 from shinymap.mode import Multiple
 from shinymapjp import tile_grid
 
@@ -96,13 +96,19 @@ def server(input, output, session):
     @reactive.effect
     @reactive.event(input.check)
     def _():
-        checked.set(set(input.answer()))  # input.answer() は選んだ県コードのタプル
+        picks, answer = set(input.answer()), set(top().index)  # input.answer() は選んだ県コードのタプル
+        checked.set(picks)
+        fill = {code: COLORS["hit"][0] for code in picks & answer}
+        fill |= {code: COLORS["miss"][0] for code in picks - answer}
+        fill |= {code: COLORS["missed"][0] for code in answer - picks}
+        # 答えた地図をそのまま塗る。選んだままだと「選択中」の見た目で色が隠れるので、選択は外す
+        update_map("answer", value={}, fill_color=fill)
 
     @reactive.effect
     @reactive.event(input.retry, input.question)
     def _():
         checked.set(None)
-        update_map("answer", value={})  # 地図の選択を消す
+        update_map("answer", value={}, fill_color={})  # 地図の選択と色を消す
 
     @render.ui
     def result():
@@ -125,18 +131,9 @@ def server(input, output, session):
         ]
         return ui.TagList(
             ui.h3(f"{len(picks & set(top().index))} / {N} 正解"),
-            output_map("result_map", grid, height="300px"),
             ui.div(*keys, class_="small my-2"),
             ui.tags.table(ui.tags.tbody(*rows), class_="table table-sm"),
         )
-
-    @render_map
-    def result_map():
-        picks, answer = checked() or set(), set(top().index)
-        fill = {code: COLORS["hit"][0] for code in picks & answer}
-        fill |= {code: COLORS["miss"][0] for code in picks - answer}
-        fill |= {code: COLORS["missed"][0] for code in answer - picks}
-        return Map(fill_color=fill)  # 県コード → 色 の辞書で塗る
 
 
 app = App(app_ui, server)
