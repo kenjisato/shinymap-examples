@@ -5,7 +5,7 @@ description = "Small Shiny for Python apps using shinymap, for learning and remi
 requires-python = ">=3.12"
 dependencies = [
     "shiny>=1.7",
-    "shinymap>=0.5.0",
+    "shinymap>=0.5.1",
     "shinymapjp>=0.2.0",
     "pandas>=2.2",
 ]
